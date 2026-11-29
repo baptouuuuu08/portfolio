@@ -10,11 +10,11 @@
 
 *Celles que tu reconnais, pas celles que tu devrais avoir. La référence suffit, par ex. TELEDE-3, avec trois mots d'intitulé.*
 
-1. 
-2. 
-3. 
-4. 
-5. 
+1. ELEMSCIEECON-1
+2. AMENTERR-3
+3. GEOGECON-1
+4. GEOGURBA-2
+5. Job étudiant
 
 ---
 
