@@ -70,7 +70,7 @@ Sur le test (638 hectares), la régression logistique obtient une AUC de 0,79, u
 
 L’écart d’AUC entre les deux modèles n’est pas significatif (IC 95 % : −0,04 à +0,07) : on retient la régression logistique, plus simple et interprétable. Avec son seuil de 0,086, elle retrouve 42 des 49 parcs du test (sensibilité de 0,86) mais donne 222 fausses alertes (précision de 0,16) : elle repère des zones favorables, pas les parcs eux-mêmes.
 
-![Carte de la probabilité prédite de présence d’un parc dans les hectares sans parc, districts de Lausanne et de l’Ouest lausannois](img/figure1_carte.png)
+![Carte de la probabilité prédite de présence d’un parc dans les hectares sans parc, districts de Lausanne et de l’Ouest lausannois](img/carte.png)
 
 **Figure 1 : Quelles sont les zones les moins bien desservies en parc extérieur aménagé dans les districts de Lausanne et Lausanne Ouest ?** (Baptiste Grosso, 2026)
 
