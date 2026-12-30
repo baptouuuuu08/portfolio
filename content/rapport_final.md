@@ -99,7 +99,7 @@ L’association avec la densité est positive, alors qu’on attendait moins de 
 
 ## 2.4 Données et métadonnées
 
-Le projet empaqueté est téléchargeable ici: https://unils-my.sharepoint.com/:u:/r/personal/baptiste_grosso_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments%2Fgrosso%5Fbaptiste%5Fprojet%2Ezip&parent=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments&share=cQpBidwTYxLpTbfyyfCfNGZOEgUDfwzagEwoOYKkACVkb1Sj3g , également accessible depuis la page du projet : https://github.com/baptouuuuu08/portfolio/tree/main/content
+Le projet empaqueté est téléchargeable ici: https://unils-my.sharepoint.com/:u:/r/personal/baptiste_grosso_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments%2Fgrosso%5Fbaptiste%5Fprojet%2Ezip&parent=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments&share=cQoI2yxLKu3LSJ%2D1fg1YAwb8EgUDSY4dkqPG8OJsFD9kGvTgAw 
 
 Le zip contient le GeoPackage `DONNEES_PROJET.gpkg`, le `README.md`, `requirements.txt`, le projet `.qgz` et le modèle `.model3`.
 
