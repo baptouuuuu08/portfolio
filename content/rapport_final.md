@@ -107,4 +107,5 @@ Le zip contient le GeoPackage `DONNEES_PROJET.gpkg`, le `README.md`, `requiremen
 
 ### Chaîne de géo-traitement réalisée sur QGIS
 
-![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_1.png)(img/modele_qgis_2.png)
+![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_1.png)
+![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_2.png)
