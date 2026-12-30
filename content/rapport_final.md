@@ -1,4 +1,6 @@
-# Où trouve-t-on des parcs à Lausanne et dans l’Ouest lausannois ? Densité de population, bâti et présence d’un parc
+# Rapport final
+
+## Où trouve-t-on des parcs à Lausanne et dans l’Ouest lausannois ? Densité de population, bâti et présence d’un parc
 
 ## 2.1 Contexte et objectifs
 
