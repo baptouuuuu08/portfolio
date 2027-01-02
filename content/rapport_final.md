@@ -1,7 +1,5 @@
 # Rapport final
 
-## Où trouve-t-on des parcs à Lausanne et dans l’Ouest lausannois ? Densité de population, bâti et présence d’un parc
-
 ## 2.1 Contexte et objectifs
 
 Cette étude cherche à comprendre où se trouvent les parcs à Lausanne et dans l’Ouest lausannois, à partir de deux caractéristiques du voisinage : la densité de population et la part de surface bâtie. Elle vise aussi à repérer les zones sans parc qui ressemblent pourtant à des zones qui en possèdent.
@@ -27,10 +25,10 @@ Dans quelle mesure la densité de population et la part de surface bâtie du voi
 
 | Donnée | Source et lien public | Incertitude de mesure |
 |---|---|---|
-| Population par hectare (STATPOP 2025, 100 m) | OFS, [data.geo.admin.ch](https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025?.language=fr-CH&.asset=asset-statistik-bevoelkerung_haushalte_2025_2056-gpkg) | habitants par hectare ; petits effectifs *[valeur à compléter, fiche OFS]* |
-| Bâtiments (swissTLM3D) | swisstopo, [swissTLM3D](https://www.swisstopo.admin.ch/de/landschaftsmodell-swisstlm3d) | position en m *[à relever chez swisstopo]* ; pour 1 m de décalage : moins de 0,2 point de % sur la part bâtie |
-| Parcs, classe park (OpenStreetMap) | Geofabrik, [download.geofabrik.de](https://download.geofabrik.de/europe/switzerland.html) | pas de précision garantie ; complétude et classification variables *[position en m à compléter]* |
-| Districts | swisstopo, [swissBOUNDARIES3D](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swissboundaries3d) | position en m *[à compléter]* ; sans effet sur les variables |
+| Population par hectare (STATPOP 2025, 100 m) | OFS, [data.geo.admin.ch](https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025?.language=fr-CH&.asset=asset-statistik-bevoelkerung_haushalte_2025_2056-gpkg) | Protection des données : les hectares de 1 à 3 habitants sont regroupés en une classe (valeur minimale observée : 3 hab./ha). Erreur de 0 à +2 habitants par hectare concerné, soit au plus 0,1 hab./ha sur pop_dens (estimation de l’auteur). Date de référence : 31 décembre.| 
+| Bâtiments (swissTLM3D) | swisstopo, [swissTLM3D](https://www.swisstopo.admin.ch/de/landschaftsmodell-swisstlm3d) | Précision géométrique de 0,2 à 1,5 m en 3D pour les objets bien définis comme les bâtiments (swisstopo). Pour 1 m de décalage : moins de 0,2 point de % sur pct_bati. |
+| Parcs, classe park (OpenStreetMap) | Geofabrik, [download.geofabrik.de](https://download.geofabrik.de/europe/switzerland.html) | Aucune précision garantie ; qualité et complétude variables selon les lieux. Position : de l’ordre de quelques mètres (environ 6 m en moyenne face à l’Ordnance Survey au Royaume-Uni). Le risque principal est l’omission de parcs ou leur classement erroné. |
+| Districts | swisstopo, [swissBOUNDARIES3D](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swissboundaries3d) | Précision géométrique de ± 0,5 m en position et en altitude (swisstopo) ; sans effet sur les variables. |
 | Lac Léman (OpenStreetMap) | Geofabrik, [download.geofabrik.de](https://download.geofabrik.de/europe/switzerland.html) | utilisé seulement pour retirer le lac |
 
 Données téléchargées du 25 au 29 octobre 2026.
@@ -72,13 +70,13 @@ Sur le test (638 hectares), la régression logistique obtient une AUC de 0,79, u
 
 L’écart d’AUC entre les deux modèles n’est pas significatif (IC 95 % : −0,04 à +0,07) : on retient la régression logistique, plus simple et interprétable. Avec son seuil de 0,086, elle retrouve 42 des 49 parcs du test (sensibilité de 0,86) mais donne 222 fausses alertes (précision de 0,16) : elle repère des zones favorables, pas les parcs eux-mêmes.
 
-![Carte de la probabilité prédite de présence d’un parc dans les hectares sans parc, districts de Lausanne et de l’Ouest lausannois](img/carte_residus.png)
+![Carte de la probabilité prédite de présence d’un parc dans les hectares sans parc, districts de Lausanne et de l’Ouest lausannois](img/carte.png)
 
 **Figure 1 : Quelles sont les zones les moins bien desservies en parc extérieur aménagé dans les districts de Lausanne et Lausanne Ouest ?** (Baptiste Grosso, 2026)
 
-La carte montre les hectares sans parc, colorés selon la probabilité prédite. Elle varie de 0,2 à 0,49 (moyenne de 0,09, proche du taux réel de 8,6 %). Les valeurs les plus élevées sont dans le centre de Lausanne et le long de l’axe urbain dense, à proximité de parcs existants. Ce sont des déficits relatifs au modèle, pas des manques absolus d’espaces verts : les forêts, jardins privés et terres agricoles ne sont pas comptés comme parcs. Les résidus (observé moins probabilité prédite) sont regroupés dans l’espace, ce qui indique des variables manquantes.
 
 ### Intervalle
+La carte montre les hectares sans parc, colorés selon la probabilité prédite. Elle varie de 0,03 à 0,49 (moyenne de 0,09, proche du taux réel de 8,6 %). La carte n'affiche que les hectares à p >= 0,2. Les valeurs les plus élevées sont dans le centre de Lausanne et le long de l’axe urbain dense, à proximité de parcs existants. Ce sont des déficits relatifs au modèle, pas des manques absolus d’espaces verts : les forêts, jardins privés et terres agricoles ne sont pas comptés comme parcs. Les résidus (observé moins probabilité prédite) sont regroupés dans l’espace, ce qui indique des variables manquantes.
 
 On calcule un intervalle de confiance de la probabilité prédite, et non un intervalle de prédiction. L’issue est binaire (0 ou 1) : un intervalle de prédiction « à la régression » n’aurait pas de sens, alors que l’incertitude porte sur la relation estimée. L’intervalle est calculé sur l’échelle logit puis transformé, ce qui le garde entre 0 et 1.
 
@@ -86,10 +84,12 @@ On calcule un intervalle de confiance de la probabilité prédite, et non un int
 
 | Type | Source | Valeur et unité |
 |---|---|---|
-| Estimation | Effet de la densité | rapport de cotes de 1,78 (IC 95 % de 1,36 à 2,33) |
+| Mesure| Position des bâtiments (décalage de 1 m) | moins de 0,2 point de % sur la part bâtie |
+| Mesure| Polygone du tampon de 250 m | environ 0,2 % de la surface du voisinage |
+| Mesure| Population STATPOP, parcs OSM | voir 2.2 |
+| Estimation  | Effet de la densité | rapport de cotes de 1,78 (IC 95 % de 1,36 à 2,33) |
 | Estimation | Performance sur le test (bootstrap par blocs) | AUC de 0,78 (0,66 à 0,87) ; sensibilité de 0,86 (0,70 à 0,92) |
 | Estimation | Probabilité prédite par hectare | largeur moyenne de l’IC de 0,053 (5 points de %), maximale de 0,35 |
-| Visualisation | Agrégation en cellules de 500 m, classes et échelle de couleurs de la carte | qualitatif : *[préciser vos classes et votre échelle]* |
 
 Les intervalles de performance sont larges : seuls 6 des 24 blocs de test contiennent un parc. L’incertitude est aussi la plus grande là où la probabilité est la plus forte (centre dense), donc là où se trouvent les déficits repérés.
 
@@ -99,13 +99,17 @@ L’association avec la densité est positive, alors qu’on attendait moins de 
 
 ## 2.4 Données et métadonnées
 
-Le projet empaqueté est téléchargeable ici: https://unils-my.sharepoint.com/:u:/r/personal/baptiste_grosso_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments%2Fgrosso%5Fbaptiste%5Fprojet%2Ezip&parent=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments&share=cQoI2yxLKu3LSJ%2D1fg1YAwb8EgUDSY4dkqPG8OJsFD9kGvTgAw 
+Le projet empaqueté est téléchargeable ici: [grosso_baptiste_projet.zip](https://unils-my.sharepoint.com/:u:/r/personal/baptiste_grosso_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments%2Fgrosso%5Fbaptiste%5Fprojet%2Ezip&parent=%2Fpersonal%2Fbaptiste%5Fgrosso%5Funil%5Fch%2FDocuments%2FDocuments&share=cQpBidwTYxLpTbfyyfCfNGZOEgUDfwzagEwoOYKkACVkb1Sj3g , également accessible depuis la page du projet : https://github.com/baptouuuuu08/portfolio/tree/main/content)
 
 Le zip contient le GeoPackage `DONNEES_PROJET.gpkg`, le `README.md`, `requirements.txt`, le projet `.qgz` et le modèle `.model3`.
+
+## 2.5 Utilisation de l'IA
+
+Ce travail a été réalisé à l'aide de l'intelligence artificielle Claude Anthropic. Son utilisation a servi dans l'élaboration (écriture, déboguage, etc.) des scripts pythons présents dans le notebook maître.
 
 ## Annexe
 
 ### Chaîne de géo-traitement réalisée sur QGIS
 
 ![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_1.png)
-![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_2.png)
+![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_2.png) 
