@@ -111,5 +111,4 @@ Ce travail a été réalisé à l'aide de l'intelligence artificielle Claude Ant
 
 ### Chaîne de géo-traitement réalisée sur QGIS
 
-![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_1.png)
-![Schéma de la chaîne de géo-traitement réalisée sur QGIS ; les numéros (1) à (4) relient les deux parties du schéma](img/modele_qgis_2.png) 
+![Schéma de la chaîne de traitement](img/chaine_prétraitement.png)
