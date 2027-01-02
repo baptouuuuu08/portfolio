@@ -7,4 +7,4 @@
 :align: left
 ```
 \
-Je suis étudiant en bachelor en Géograhie, environnement et société à l'université de Lausanne, avec un intérêt particulier pour les questions d'inégalités spatiales à l'intérieur d'un territoire.
+Je suis étudiant en bachelor en Géographie, environnement et société à l'université de Lausanne, avec un intérêt particulier pour les questions d'inégalités spatiales à l'intérieur d'un territoire.
